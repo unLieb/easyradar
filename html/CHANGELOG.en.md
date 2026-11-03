@@ -2,6 +2,11 @@
 
 Notable changes to easyRADAR are documented here from this version onward. Earlier releases were German-only — see [CHANGELOG.md](CHANGELOG.md) for the full history.
 
+## 0.76.0 - 2026-11-03
+- Trend arrows in the statistics: in the "Today" view, a small marker after "Aircraft", "of which military" and "of which Einsatz" shows whether the current value is above (▲), below (▼) or about on par (=) with an average day. The comparison is against the average of the last 30 days, but only up to the current time of day - comparing with a full day would read "fewer" all morning. A deviation of up to 15 %, but at least 2 aircraft, counts as "about the same", so 20 vs. 21 on the small military/Einsatz numbers doesn't look like a change. The markers are blue/grey rather than red/green on purpose, since more or fewer aircraft is neither good nor bad. Hovering shows the reference value in a tooltip. Comparing with the average rather than the previous day smooths out weekday effects (far less military traffic on weekends). Days without recording don't count, and for "Einsatz" only days since tracking began. With fewer than 5 usable days no marker is shown. Yesterday, Avg day and All time have no markers
+- Stats service: the "Today" summary gains a new `trend` field
+- When switching quickly between Today / Yesterday / Avg day / All time, a late response for the previous range could briefly overwrite the new numbers (e.g. "All time" values under the "Today" tab until the next refresh). Responses for a range that is no longer selected are now discarded
+
 ## 0.75.5 - 2026-09-20
 - "Max Speed" in the statistics now has a tooltip: it shows ground speed (airspeed plus wind), not the airspeed through the air. With a strong tailwind in the jet stream, values above the aircraft type's top speed are therefore possible - e.g. 1,165 km/h for an A350 (Mach 0.89 ≈ 945 km/h), which is a genuine reading and not an error. The label itself stays short
 

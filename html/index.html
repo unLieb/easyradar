@@ -297,6 +297,12 @@
   #stats-panel .stat-row { display: flex; justify-content: space-between; font-size: 13px; padding: 9px 0; }
   #stats-panel .stat-row .label { color: var(--text-muted); }
   #stats-panel .stat-row .value { font-weight: 600; text-align: right; }
+  /* "Today vs. average" marker behind the counts. Fixed width so the numbers stay
+     aligned whether or not a row has a marker; blue (not red/green) on purpose -
+     more or fewer aircraft is neither good nor bad. */
+  #stats-panel .trend-mark { display: inline-block; width: 12px; margin-left: 6px; text-align: center; font-size: 10px; font-weight: 700; cursor: help; }
+  #stats-panel .trend-mark.up, #stats-panel .trend-mark.down { color: var(--blue); }
+  #stats-panel .trend-mark.same { color: var(--text-muted); }
   #stats-panel .stat-list-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 4px 0; gap: 8px; }
   #stats-panel .stat-list-row .name { color: var(--text); }
   #stats-panel .stat-list-row .count { color: var(--text-muted); font-weight: 600; flex-shrink: 0; }
@@ -711,7 +717,7 @@
 // that we don't use, but they must exist (the file runs in strict mode).
 let halloween = false, atcStyle = false, squareMania = false;
 
-const APP_VERSION = '0.75.5';
+const APP_VERSION = '0.76.0';
 // SITE_LAT/SITE_LON come from site-config.js (gitignored, real coordinates live
 // only on the deployed host) - see site-config.example.js for the template.
 
@@ -4103,14 +4109,52 @@ async function fetchAndRenderAchievements() {
   finally { achievementsFetchInFlight = false; }
 }
 
+// Counts count as "about average" within the larger of these two bands - a flat
+// minimum so 20 vs 21 never reads as a change on the small military/Einsatz
+// numbers, and a percentage so it also holds for the total aircraft count.
+const TREND_TOLERANCE_REL = 0.15;
+const TREND_TOLERANCE_MIN = 2;
+
+// Sets a count and, for the Today range (the backend only sends `trend` then),
+// the ▲/▼/＝ marker comparing it with the average day by the same time of day.
+// No marker when the backend has too little history for that metric.
+function setCountWithTrend(id, count, trend, metric) {
+  const el = document.getElementById(id);
+  el.textContent = count != null ? count : '—';
+  if (!trend) return;
+  const mark = document.createElement('span');
+  mark.className = 'trend-mark';
+  const base = trend[metric];
+  if (count != null && base) {
+    const diff = count - base.avg;
+    const tolerance = Math.max(TREND_TOLERANCE_MIN, base.avg * TREND_TOLERANCE_REL);
+    const kind = diff > tolerance ? 'up' : diff < -tolerance ? 'down' : 'same';
+    mark.classList.add(kind);
+    mark.textContent = kind === 'up' ? '▲' : kind === 'down' ? '▼' : '=';
+    const tip = t('stats.trend.' + kind, {
+      window: trend.window, time: trend.asOf, days: base.days,
+      avg: base.avg.toLocaleString(uiLocale(), { maximumFractionDigits: 1 })
+    });
+    mark.title = tip;
+    mark.setAttribute('aria-label', tip);
+  }
+  el.appendChild(mark);
+}
+
 async function fetchAndRenderDbStats() {
   try {
-    const res = await fetch(`/stats-api/summary?range=${statsRange}`, { cache: 'no-store' });
+    const range = statsRange;
+    const res = await fetch(`/stats-api/summary?range=${range}`, { cache: 'no-store' });
     const d = await res.json();
+    // The range can be switched while this request is in flight (and the periodic
+    // refresh keeps firing them); a slow answer for the old range must not
+    // overwrite the newer one, which briefly showed e.g. "All time" numbers
+    // under the "Today" tab.
+    if (range !== statsRange) return;
 
-    document.getElementById('s-uniquecount').textContent = d.uniqueCount != null ? d.uniqueCount : '—';
-    document.getElementById('s-militarycount').textContent = d.militaryCount != null ? d.militaryCount : '—';
-    document.getElementById('s-einsatzcount').textContent = d.einsatzCount != null ? d.einsatzCount : '—';
+    setCountWithTrend('s-uniquecount', d.uniqueCount, d.trend, 'uniqueCount');
+    setCountWithTrend('s-militarycount', d.militaryCount, d.trend, 'militaryCount');
+    setCountWithTrend('s-einsatzcount', d.einsatzCount, d.trend, 'einsatzCount');
     document.getElementById('s-msgstoday-row').style.display = d.messagesToday != null ? 'flex' : 'none';
     document.getElementById('s-msgstoday').textContent = d.messagesToday != null ? d.messagesToday.toLocaleString(uiLocale()) : '—';
     document.getElementById('s-avgdist').textContent = d.avgDist != null ? fmtDist(d.avgDist) : '—';

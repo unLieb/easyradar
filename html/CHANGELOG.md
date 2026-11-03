@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an easyRADAR werden ab hier festgehalten.
 
+## 0.76.0 – 2026-11-03
+- Trendpfeile in den Statistiken: In der Ansicht "Heute" zeigt ein kleiner Marker hinter "Flugzeuge", "davon Militär" und "davon Einsatz", ob der aktuelle Wert über (▲), unter (▼) oder etwa auf dem Niveau (=) eines durchschnittlichen Tages liegt. Verglichen wird mit dem Durchschnitt der letzten 30 Tage, aber nur bis zur aktuellen Uhrzeit - ein Vergleich mit einem vollen Tag würde den ganzen Vormittag "weniger" anzeigen. Als "etwa gleich" gilt eine Abweichung bis 15 %, mindestens aber 2 Flugzeuge, damit 20 gegen 21 bei den kleinen Militär-/Einsatzzahlen nicht wie eine Änderung wirkt. Die Marker sind bewusst blau/grau statt rot/grün, weil mehr oder weniger Flugzeuge weder gut noch schlecht ist. Beim Daraufzeigen nennt der Tooltip den Vergleichswert. Der Vergleich mit dem Durchschnitt statt dem Vortag glättet Wochenendeffekte (am Wochenende fliegt deutlich weniger Militär). Tage ohne Aufzeichnung zählen nicht mit, und für "Einsatz" nur Tage ab Beginn der Erfassung. Bei weniger als 5 verwertbaren Tagen erscheint kein Marker. In Gestern, Ø Tag und Gesamt gibt es keine Marker
+- Stats-Dienst: Die Zusammenfassung für "Heute" enthält dafür ein neues Feld `trend`
+- Beim schnellen Umschalten zwischen Heute / Gestern / Ø Tag / Gesamt konnte für einen Moment eine verspätete Antwort des vorherigen Zeitraums die neuen Zahlen überschreiben (z. B. kurz "Gesamt"-Werte unter dem Tab "Heute", bis zur nächsten Aktualisierung). Antworten für einen nicht mehr gewählten Zeitraum werden jetzt verworfen
+
 ## 0.75.5 – 2026-09-20
 - "Max. Speed" in den Statistiken hat jetzt einen Tooltip: Angezeigt wird die Geschwindigkeit über Grund (Fluggeschwindigkeit plus Wind), nicht die Fluggeschwindigkeit durch die Luft. Bei starkem Rückenwind im Jetstream sind deshalb Werte über der Höchstgeschwindigkeit des Flugzeugtyps möglich - etwa 1.165 km/h bei einem A350 (Mach 0,89 ≈ 945 km/h), was ein realer Messwert und kein Fehler ist. Die Beschriftung selbst bleibt unverändert kurz
 
