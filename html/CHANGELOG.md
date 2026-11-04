@@ -2,6 +2,9 @@
 
 Alle nennenswerten Änderungen an easyRADAR werden ab hier festgehalten.
 
+## 0.76.1 – 2026-11-04
+- Polizeihubschrauber mit den Rufzeichen POLI03 (Bundespolizei, EC155), POL1 (Landespolizei, EC135) und POL2 (Landespolizei, H145) wurden nicht als Einsatzfahrzeug erkannt, weil in der Rufzeichenliste nur POLIZEI und POLICE standen. Neu: Rufzeichen mit POLI, POL1 und POL2 am Anfang zählen als Einsatz (Karte, Filter, Benachrichtigung und Statistik). Der Stats-Dienst hat dieselbe Erweiterung, und bereits gespeicherte Sichtungen seit Beginn der Einsatz-Erfassung (05.09.2026) wurden nachträglich korrigiert
+
 ## 0.76.0 – 2026-11-03
 - Trendpfeile in den Statistiken: In der Ansicht "Heute" zeigt ein kleiner Marker hinter "Flugzeuge", "davon Militär" und "davon Einsatz", ob der aktuelle Wert über (▲), unter (▼) oder etwa auf dem Niveau (=) eines durchschnittlichen Tages liegt. Verglichen wird mit dem Durchschnitt der letzten 30 Tage, aber nur bis zur aktuellen Uhrzeit - ein Vergleich mit einem vollen Tag würde den ganzen Vormittag "weniger" anzeigen. Als "etwa gleich" gilt eine Abweichung bis 15 %, mindestens aber 2 Flugzeuge, damit 20 gegen 21 bei den kleinen Militär-/Einsatzzahlen nicht wie eine Änderung wirkt. Die Marker sind bewusst blau/grau statt rot/grün, weil mehr oder weniger Flugzeuge weder gut noch schlecht ist. Beim Daraufzeigen nennt der Tooltip den Vergleichswert. Der Vergleich mit dem Durchschnitt statt dem Vortag glättet Wochenendeffekte (am Wochenende fliegt deutlich weniger Militär). Tage ohne Aufzeichnung zählen nicht mit, und für "Einsatz" nur Tage ab Beginn der Erfassung. Bei weniger als 5 verwertbaren Tagen erscheint kein Marker. In Gestern, Ø Tag und Gesamt gibt es keine Marker
 - Stats-Dienst: Die Zusammenfassung für "Heute" enthält dafür ein neues Feld `trend`
