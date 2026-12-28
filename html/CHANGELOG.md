@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an easyRADAR werden ab hier festgehalten.
 
+## 0.78.0 – 2026-12-28
+- Neu und optional: eine Anmeldung für die ganze Seite über OpenID Connect (Authelia, Authentik, Keycloak, Google und andere). Ohne Einrichtung ändert sich nichts. Anleitung: docs/login.md
+- Mit Anmeldung zeigen die Einstellungen den Bereich "Konto" mit Abmelden und, wenn auf dem Host eingerichtet, "Empfänger neu starten"
+- Die Weiterleitungen zu adsb.fi und Nominatim geben keine Cookies mehr an diese Dienste weiter
+
 ## 0.77.1 – 2026-12-28
 - Der Browser prüft die Seite jetzt bei jedem Aufruf auf Aktualität, damit nach einem Update keine alte `index.html` aus dem Zwischenspeicher mit neuen Skripten zusammentrifft
 

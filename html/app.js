@@ -2,7 +2,7 @@
 // that we don't use, but they must exist (the file runs in strict mode).
 let halloween = false, atcStyle = false, squareMania = false;
 
-const APP_VERSION = '0.77.1';
+const APP_VERSION = '0.78.0';
 // SITE_LAT/SITE_LON come from site-config.js (gitignored, real coordinates live
 // only on the deployed host) - see site-config.example.js for the template.
 
@@ -80,6 +80,7 @@ function refreshAfterLanguageChange() {
   renderAchievementsView();
   updateLevelBadge();
   loadChangelog();
+  renderAccount();
 }
 
 async function setLanguage(lang) {
@@ -1133,6 +1134,51 @@ function toggleSidebar() {
 // near the top edge), tapping the header or empty list space closes it.
 function closeSidebarOnMobile() {
   if (window.innerWidth <= 768 && !sidebarCollapsed) toggleSidebar();
+}
+
+// Optional login (oauth2-proxy in front, see docs/login.md). Without it
+// /oauth2/userinfo is just another path that nginx answers with index.html.
+let sessionUser = null;
+
+function renderAccount() {
+  if (!sessionUser) return;
+  document.getElementById('account-section').hidden = false;
+  document.getElementById('account-user').textContent = t('account.signedInAs', { user: sessionUser });
+}
+
+async function loadSession() {
+  try {
+    const res = await fetch('/oauth2/userinfo', { cache: 'no-store' });
+    if (!res.ok || !(res.headers.get('content-type') || '').includes('application/json')) return;
+    const info = await res.json();
+    sessionUser = info.preferredUsername || info.email || info.user || null;
+    renderAccount();
+  } catch (e) { return; }
+  try {
+    const res = await fetch('/stats-api/restart-receiver', { cache: 'no-store' });
+    if (res.ok) document.getElementById('account-restart').hidden = !(await res.json()).enabled;
+  } catch (e) { /* no radar-stats - no restart button */ }
+}
+
+// An expired session answers data requests with 401; a reload leads back to the
+// login page instead of leaving the map "offline".
+function reloadIfSessionExpired(res) {
+  if (sessionUser && res.status === 401) location.reload();
+}
+
+async function restartReceiver() {
+  if (!confirm(t('account.restartConfirm'))) return;
+  const button = document.getElementById('restart-receiver-btn');
+  button.disabled = true;
+  let message = 'account.restartFailed';
+  try {
+    const res = await fetch('/stats-api/restart-receiver', { method: 'POST', headers: { 'X-Requested-With': 'easyradar' } });
+    reloadIfSessionExpired(res);
+    if (res.status === 202) message = 'account.restartRequested';
+    else if (res.status === 429) message = 'account.restartCooldown';
+  } catch (e) { /* message stays "failed" */ }
+  document.getElementById('restart-receiver-status').textContent = t(message);
+  button.disabled = false;
 }
 
 function toggleSettings() {
@@ -3484,6 +3530,7 @@ async function refresh() {
   let data;
   try {
     const res = await fetch('/data/aircraft.json', { cache: 'no-store' });
+    reloadIfSessionExpired(res);
     data = await res.json();
     setAdsbOnline(true);
     lastRefreshTime = Date.now();
@@ -3652,6 +3699,7 @@ initI18n().then(() => {
   loadStationName();
   loadChangelog();
   checkForUpdate();
+  loadSession();
   // sw.js's notificationclick handler opens a fresh tab (no easyRADAR tab was
   // left open) via clients.openWindow(`/?focusHex=...`) rather than
   // postMessage, since there's no existing page to message yet - pick that up

@@ -2,6 +2,11 @@
 
 Notable changes to easyRADAR are documented here from this version onward. Earlier releases were German-only — see [CHANGELOG.md](CHANGELOG.md) for the full history.
 
+## 0.78.0 - 2026-12-28
+- New and optional: a login for the whole page via OpenID Connect (Authelia, Authentik, Keycloak, Google and others). Nothing changes unless you set it up. Instructions: docs/login.md
+- With the login active, the settings show an "Account" section with sign out and, if set up on the host, "Restart receiver"
+- The proxies to adsb.fi and Nominatim no longer pass cookies on to those services
+
 ## 0.77.1 - 2026-12-28
 - The browser now checks on every visit whether the page is current, so after an update an old cached `index.html` cannot meet new scripts
 

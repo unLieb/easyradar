@@ -49,6 +49,16 @@ test('third-party files are pinned and integrity-checked', () => {
   }
 });
 
+test('nginx does not forward cookies or login headers to third parties', () => {
+  const conf = fs.readFileSync(path.join(__dirname, '..', 'nginx.conf'), 'utf8');
+  for (const location of ['/external/', '/geocode/']) {
+    const block = conf.split(`location ${location} {`)[1].split(/\r?\n    }/)[0];
+    for (const header of ['Cookie', 'Authorization', 'X-Forwarded-User', 'X-Forwarded-Email']) {
+      assert.ok(block.includes(`proxy_set_header ${header} "";`), `${location} ${header}`);
+    }
+  }
+});
+
 test('German and English translations have the same keys', () => {
   const keys = (obj, prefix = '') => Object.entries(obj).flatMap(([k, v]) =>
     v && typeof v === 'object' ? keys(v, `${prefix}${k}.`) : [prefix + k]);

@@ -111,6 +111,10 @@ Kein Klonen nötig — einfach die veröffentlichten Images in eure Compose-Date
 
 Wer den Code selbst anpassen möchte: dieses Repo (und `radar-stats`, für Vollständig) klonen, dann jeweils `docker build -t easyradar .` / `docker build -t radar-stats .`, und oben `image: ghcr.io/...` durch `build: ./radar-de` / `build: ./radar-stats` mit Pfad zum eigenen Klon ersetzen.
 
+## Optional: Anmeldung und Empfänger-Neustart
+
+Standardmäßig hat easyRADAR keine Anmeldung, was im Heimnetz völlig reicht. Wenn du es von außen erreichbar machst, bedenke, dass es die Koordinaten deines Empfängers zeigt. Du kannst die ganze Seite hinter eine Anmeldung per OpenID Connect legen (Authelia, Authentik, Keycloak, Google, ...) und auf Wunsch einen Knopf "Empfänger neu starten" ergänzen - siehe [docs/login.de.md](docs/login.de.md).
+
 ## Externe Dienste
 
 easyRADAR ruft einige Drittanbieter-APIs direkt aus dem Browser auf — keine API-Keys nötig, alle frei/öffentlich:

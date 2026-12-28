@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1a73e8">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous" />
-<link rel="stylesheet" href="style.css?v=0.77.1">
+<link rel="stylesheet" href="style.css?v=0.78.0">
 </head>
 <body>
 <div id="page">
@@ -276,6 +276,16 @@
       </label>
       <div class="label" style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border);" data-i18n="settings.language">Sprache</div>
       <div class="segmented" id="lang-switcher"></div>
+
+      <div id="account-section" hidden>
+        <div class="section-title">👤 <span data-i18n="settings.section.account">Konto</span></div>
+        <div class="label" id="account-user" style="margin-top:12px"></div>
+        <div id="account-restart" hidden>
+          <button type="button" class="action-btn" id="restart-receiver-btn" onclick="restartReceiver()" data-i18n="account.restart">Empfänger neu starten</button>
+          <div class="label-hint" id="restart-receiver-status"></div>
+        </div>
+        <a class="action-btn" href="/oauth2/sign_out" data-i18n="account.signOut">Abmelden</a>
+      </div>
     </div>
   </div>
 </div>
@@ -286,7 +296,7 @@
 <script src="tar1090-shapes.js"></script>
 <script src="countries.js"></script>
 <script src="site-config.js"></script>
-<script src="rules.js?v=0.77.1"></script>
-<script src="app.js?v=0.77.1"></script>
+<script src="rules.js?v=0.78.0"></script>
+<script src="app.js?v=0.78.0"></script>
 </body>
 </html>

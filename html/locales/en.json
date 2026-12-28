@@ -314,5 +314,13 @@
   "changelog.updateAvailable": "New version {version} available",
   "stats.noDirectionData": "No direction data yet",
   "list.rareAircraft": "Rare aircraft",
-  "list.externalTag": "external"
+  "list.externalTag": "external",
+  "settings.section.account": "Account",
+  "account.signedInAs": "Signed in as {user}",
+  "account.signOut": "Sign out",
+  "account.restart": "Restart receiver",
+  "account.restartConfirm": "Restart the receiver (ultrafeeder) now? The map will be offline for a short while.",
+  "account.restartRequested": "Restart requested – reception should be back in about a minute.",
+  "account.restartCooldown": "Restarted just now – please wait a minute.",
+  "account.restartFailed": "Could not request the restart."
 }

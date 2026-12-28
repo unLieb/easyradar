@@ -314,5 +314,13 @@
   "changelog.updateAvailable": "Neue Version {version} verfügbar",
   "stats.noDirectionData": "Noch keine Richtungsdaten",
   "list.rareAircraft": "Seltenes Flugzeug",
-  "list.externalTag": "extern"
+  "list.externalTag": "extern",
+  "settings.section.account": "Konto",
+  "account.signedInAs": "Angemeldet als {user}",
+  "account.signOut": "Abmelden",
+  "account.restart": "Empfänger neu starten",
+  "account.restartConfirm": "Den Empfänger (ultrafeeder) jetzt neu starten? Die Karte ist dabei für kurze Zeit offline.",
+  "account.restartRequested": "Neustart angefordert – der Empfang ist in etwa einer Minute wieder da.",
+  "account.restartCooldown": "Gerade erst neu gestartet – bitte eine Minute warten.",
+  "account.restartFailed": "Neustart konnte nicht angefordert werden."
 }

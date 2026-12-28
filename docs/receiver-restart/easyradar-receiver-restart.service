@@ -1,0 +1,9 @@
+# The only thing the button can trigger: restarting the ultrafeeder container.
+# Use the same path as in the .path unit.
+[Unit]
+Description=easyRADAR - restart the receiver on request
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/rm -f /opt/easyradar/restart/request
+ExecStart=/usr/bin/docker restart ultrafeeder

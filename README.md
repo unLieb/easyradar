@@ -111,6 +111,10 @@ No cloning needed - pull the published images and add them to your compose file,
 
 Want to modify the code yourself? Clone this repo (and `radar-stats`, for Full), then `docker build -t easyradar .` / `docker build -t radar-stats .` in each, and swap `image: ghcr.io/...` above for `build: ./radar-de` / `build: ./radar-stats` pointing at your clones.
 
+## Optional: login and receiver restart
+
+By default easyRADAR has no login, which is fine on a home network. If you make it reachable from outside, note that it shows your receiver's coordinates. You can put the whole page behind an OpenID Connect login (Authelia, Authentik, Keycloak, Google, ...), and optionally add a "restart receiver" button - see [docs/login.md](docs/login.md).
+
 ## External Services
 
 easyRADAR calls a few third-party APIs directly from the browser - no API keys needed, all free/public:

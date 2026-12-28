@@ -1,0 +1,10 @@
+# Watches for the file the stats service writes when "Restart receiver" is
+# clicked. Adjust the path to the folder you mounted to /data/restart.
+[Unit]
+Description=easyRADAR - watch for a receiver restart request
+
+[Path]
+PathExists=/opt/easyradar/restart/request
+
+[Install]
+WantedBy=multi-user.target
