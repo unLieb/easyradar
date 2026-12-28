@@ -2,6 +2,9 @@
 
 Alle nennenswerten Änderungen an easyRADAR werden ab hier festgehalten.
 
+## 0.78.1 – 2026-12-28
+- Eigene Anmeldeseite im easyRADAR-Look (hell und dunkel, Deutsch und Englisch) als Vorlage in docs/login-page
+
 ## 0.78.0 – 2026-12-28
 - Neu und optional: eine Anmeldung für die ganze Seite über OpenID Connect (Authelia, Authentik, Keycloak, Google und andere). Ohne Einrichtung ändert sich nichts. Anleitung: docs/login.md
 - Mit Anmeldung zeigen die Einstellungen den Bereich "Konto" mit Abmelden und, wenn auf dem Host eingerichtet, "Empfänger neu starten"

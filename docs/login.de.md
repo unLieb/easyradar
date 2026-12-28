@@ -96,6 +96,17 @@ services:
 
 Dann `docker compose up -d`. **Der `ports:`-Block von `easyradar` muss weg**, sonst bleibt die Seite daneben ohne Anmeldung erreichbar.
 
+### 4. Anmeldeseite im easyRADAR-Look (optional)
+
+Ohne diesen Schritt zeigt `oauth2-proxy` seine Standardseite. Den Ordner [login-page/](login-page/) neben die compose-Datei kopieren und beim Dienst `easyradar-auth` ergänzen:
+
+```yaml
+    volumes:
+      - ./login-page:/login-page:ro
+    environment:
+      OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /login-page
+```
+
 ## Knopf "Empfänger neu starten"
 
 Nützlich, wenn der Empfänger "Offline" zeigt, etwa nachdem der USB-Stick gezogen war. Nur zusammen mit der Anmeldung verwenden.

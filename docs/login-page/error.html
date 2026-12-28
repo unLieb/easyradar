@@ -1,0 +1,52 @@
+{{define "error.html"}}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>easyRADAR</title>
+    <link rel="icon" type="image/png" href="/favicon-32.png">
+    <style>
+      :root { --blue: #1a73e8; --bg: #f4f6f8; --card: #ffffff; --text: #1a1f27; --text-muted: #6b7480; --border: #e2e6ea; }
+      @media (prefers-color-scheme: dark) { :root:not(.light) { --bg: #14181f; --card: #1c2530; --text: #e4e7eb; --text-muted: #aab2bd; --border: #2c3542; } }
+      :root.dark { --bg: #14181f; --card: #1c2530; --text: #e4e7eb; --text-muted: #aab2bd; --border: #2c3542; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 16px; overflow: hidden;
+             background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      /* static radar rings behind the card */
+      body::before { content: ""; position: fixed; left: 50%; top: 50%; width: 1400px; height: 1400px; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+             background: repeating-radial-gradient(circle, transparent 0 139px, var(--border) 139px 140px); -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 70%); mask-image: radial-gradient(circle, #000 20%, transparent 70%); }
+      main { position: relative; width: 100%; max-width: 340px; padding: 32px 28px 28px; text-align: center; background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 12px 40px rgba(0,0,0,0.14); }
+      img { width: 76px; height: 76px; }
+      h1 { margin: 14px 0 4px; font-size: 24px; color: var(--blue); }
+      p { margin: 0 0 24px; font-size: 14px; color: var(--text-muted); overflow-wrap: anywhere; }
+      form { margin: 0; }
+      button, .link { display: block; width: 100%; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--blue); background: var(--blue); color: #fff; font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }
+      button:hover { filter: brightness(1.08); }
+      button:focus-visible, .link:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+      .link { margin-top: 10px; background: transparent; color: var(--text); border-color: var(--border); font-weight: 400; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icon-192.png" alt="">
+      <h1>easyRADAR</h1>
+      <p><strong>{{.StatusCode}}</strong> · {{.Title}}{{ if .Message }}<br>{{.Message}}{{ end }}</p>
+      <form method="GET" action="{{.ProxyPrefix}}/sign_in">
+        <input type="hidden" name="rd" value="{{.Redirect}}">
+        <button type="submit"><span data-de="Erneut anmelden">Sign in again</span></button>
+      </form>
+    </main>
+    <script>
+      (function () {
+        var lang, theme;
+        try { lang = localStorage.getItem('lang'); theme = localStorage.getItem('mapTheme'); } catch (e) {}
+        if (theme === 'dark' || theme === 'light') document.documentElement.classList.add(theme);
+        if ((lang || navigator.language || '').toLowerCase().indexOf('de') !== 0) return;
+        document.documentElement.lang = 'de';
+        document.querySelectorAll('[data-de]').forEach(function (el) { el.textContent = el.getAttribute('data-de'); });
+      })();
+    </script>
+  </body>
+</html>
+{{end}}

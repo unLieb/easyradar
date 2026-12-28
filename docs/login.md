@@ -96,6 +96,17 @@ services:
 
 Then `docker compose up -d`. **The `ports:` block of `easyradar` has to go**, otherwise the page stays reachable without a login right next to it.
 
+### 4. Sign-in page in the easyRADAR look (optional)
+
+Without this step `oauth2-proxy` shows its default page. Copy the [login-page/](login-page/) folder next to your compose file and add to the `easyradar-auth` service:
+
+```yaml
+    volumes:
+      - ./login-page:/login-page:ro
+    environment:
+      OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /login-page
+```
+
 ## "Restart receiver" button
 
 Handy when the receiver shows "Offline", for example after the USB stick was unplugged. Only use it together with the login.
