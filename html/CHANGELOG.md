@@ -2,6 +2,9 @@
 
 Alle nennenswerten Änderungen an easyRADAR werden ab hier festgehalten.
 
+## 0.77.1 – 2026-12-28
+- Der Browser prüft die Seite jetzt bei jedem Aufruf auf Aktualität, damit nach einem Update keine alte `index.html` aus dem Zwischenspeicher mit neuen Skripten zusammentrifft
+
 ## 0.77.0 – 2026-12-28
 - Beim Einschalten des Radar-Modus blieb die Hintergrundkarte manchmal unsichtbar und der Radar hell (die Karte wurde in einer Größe von 400×300 Pixeln erzeugt und nicht angepasst)
 - Nach einem Neuladen im Radar-Modus blieb die normale Karte stehen, nur die Farben waren die des Radars. Jetzt erscheint wieder der Radar

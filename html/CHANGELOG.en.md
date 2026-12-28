@@ -2,6 +2,9 @@
 
 Notable changes to easyRADAR are documented here from this version onward. Earlier releases were German-only — see [CHANGELOG.md](CHANGELOG.md) for the full history.
 
+## 0.77.1 - 2026-12-28
+- The browser now checks on every visit whether the page is current, so after an update an old cached `index.html` cannot meet new scripts
+
 ## 0.77.0 - 2026-12-28
 - Switching to radar mode sometimes left the background map invisible and the scope light (the map was created at 400x300 pixels and never resized)
 - After a reload in radar mode the normal map stayed visible, only the colours were those of the radar. The radar scope now appears again
