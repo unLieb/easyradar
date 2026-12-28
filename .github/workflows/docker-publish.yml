@@ -5,7 +5,27 @@ on:
     branches: [main]
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: easyradar
+      # tests/sync.test.js compares the classification lists with the stats service
+      - uses: actions/checkout@v4
+        with:
+          repository: unLieb/easyradar-stats
+          path: easyradar-stats
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test 'tests/*.test.js'
+        working-directory: easyradar
+
   build-and-push:
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read

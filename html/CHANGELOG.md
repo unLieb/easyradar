@@ -2,6 +2,15 @@
 
 Alle nennenswerten Änderungen an easyRADAR werden ab hier festgehalten.
 
+## 0.77.0 – 2026-12-28
+- Beim Einschalten des Radar-Modus blieb die Hintergrundkarte manchmal unsichtbar und der Radar hell (die Karte wurde in einer Größe von 400×300 Pixeln erzeugt und nicht angepasst)
+- Nach einem Neuladen im Radar-Modus blieb die normale Karte stehen, nur die Farben waren die des Radars. Jetzt erscheint wieder der Radar
+- Höchstgeschwindigkeit: Seit der Korrektur vom 20.09.2026 wurde gar keine Geschwindigkeit mehr gespeichert, weil sich der Stats-Dienst den vorherigen Messwert nicht gemerkt hat. Ab jetzt wird sie wieder erfasst. Die Werte aus der Zwischenzeit lassen sich nicht nachholen
+- Radar-Modus: Die Reichweite richtet sich jetzt wirklich nach deinen Messwerten. Wegen eines Tippfehlers in der Adresse galt bisher immer der Ersatzwert von 150 km. Maßgeblich ist die am weitesten reichende Richtung der gemessenen Reichweiten-Kontur plus 10 % - nicht der Entfernungsrekord, weil ein einzelner fehlerhafter Messwert den Radar sonst dauerhaft herauszoomen würde
+- Stats-Dienst: sichert die Datenbank einmal täglich nach `data/backups/` (komprimiert, die letzten 14 Stände; Anzahl über `BACKUP_KEEP`)
+- Die Kartenbibliotheken von unpkg.com sind auf feste Versionen mit Integritätsprüfung festgelegt, die Docker-Images auf nginx 1.31 und Python 3.15
+- Unter der Haube: `index.html` ist in `style.css`, `rules.js` und `app.js` aufgeteilt, und es gibt automatische Tests, die vor jeder Veröffentlichung laufen
+
 ## 0.76.1 – 2026-11-04
 - Polizeihubschrauber mit den Rufzeichen POLI03 (Bundespolizei, EC155), POL1 (Landespolizei, EC135) und POL2 (Landespolizei, H145) wurden nicht als Einsatzfahrzeug erkannt, weil in der Rufzeichenliste nur POLIZEI und POLICE standen. Neu: Rufzeichen mit POLI, POL1 und POL2 am Anfang zählen als Einsatz (Karte, Filter, Benachrichtigung und Statistik). Der Stats-Dienst hat dieselbe Erweiterung, und bereits gespeicherte Sichtungen seit Beginn der Einsatz-Erfassung (05.09.2026) wurden nachträglich korrigiert
 

@@ -2,6 +2,15 @@
 
 Notable changes to easyRADAR are documented here from this version onward. Earlier releases were German-only — see [CHANGELOG.md](CHANGELOG.md) for the full history.
 
+## 0.77.0 - 2026-12-28
+- Switching to radar mode sometimes left the background map invisible and the scope light (the map was created at 400x300 pixels and never resized)
+- After a reload in radar mode the normal map stayed visible, only the colours were those of the radar. The radar scope now appears again
+- Max speed: since the fix of 2026-09-20 no speed was stored at all, because the stats service did not remember the previous reading. It is recorded again from now on. Values from the meantime cannot be recovered
+- Radar mode: the range now really follows your measurements. Because of a typo in the address, the 150 km fallback always applied. It uses the farthest direction of the measured range outline plus 10 % - not the distance record, since a single corrupted reading would otherwise zoom the radar out for good
+- Stats service: backs up the database once a day to `data/backups/` (compressed, last 14 kept; change with `BACKUP_KEEP`)
+- The map libraries from unpkg.com are pinned to exact versions with integrity checks, the Docker images to nginx 1.31 and Python 3.15
+- Under the hood: `index.html` is split into `style.css`, `rules.js` and `app.js`, and automated tests now run before anything is published
+
 ## 0.76.1 - 2026-11-04
 - Police helicopters with the callsigns POLI03 (Bundespolizei, EC155), POL1 (state police, EC135) and POL2 (state police, H145) were not recognised as Einsatz (emergency/police) aircraft, because the callsign list only contained POLIZEI and POLICE. Callsigns starting with POLI, POL1 or POL2 now count as Einsatz (map, filter, notification and statistics). The stats service got the same extension, and sightings already stored since Einsatz tracking began (2026-09-05) were corrected retroactively
 
